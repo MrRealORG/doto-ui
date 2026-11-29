@@ -2,7 +2,7 @@ import { useEffect, useState, type ReactNode } from 'react';
 import { X, Copy, Eye, Globe, Smartphone, Apple } from 'lucide-react';
 import { useStore } from '../store';
 import CodeBlock from './CodeBlock';
-import CopyCommand from './CopyCommand';
+import InstallTabs from './InstallTabs';
 import { linkClick } from '../lib/router';
 
 export interface DrawerView {
@@ -67,7 +67,7 @@ export default function CodeDrawer({ data, onClose }: { data: DrawerView | null;
               <a href={`/docs/components/${data.install}`} onClick={linkClick(`/docs/components/${data.install}`, onClose)}
                 className="lbl text-muted hover:text-accent">Docs →</a>
             </div>
-            <CopyCommand cmd={`npx doto-ui-cli add ${data.install}`} size="sm" label="Install command copied" />
+            <InstallTabs name={data.install} size="sm" />
           </div>
         )}
 

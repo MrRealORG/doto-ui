@@ -1,9 +1,9 @@
 import { useMemo, useState } from 'react';
 import { RotateCcw, Code2, ExternalLink } from 'lucide-react';
 import { KIT } from '../../kit/registry';
-import CopyCommand from '../../components/CopyCommand';
+import InstallTabs from '../../components/InstallTabs';
 import { H1, H2, P, C, A, Code, Callout, Table, List } from './ui';
-import { getItem, filesWritten, helperClosure, installCmd, GITHUB_URL, GROUP_LABEL, pascal, REGISTRY, ITEMS } from '../../lib/install';
+import { getItem, filesWritten, helperClosure, GITHUB_URL, GROUP_LABEL, pascal, REGISTRY, ITEMS } from '../../lib/install';
 import { linkClick } from '../../lib/router';
 
 export interface PropRow { name: string; type: string; optional: boolean; def?: string }
@@ -122,8 +122,8 @@ export default function Page() {
       </div>
 
       <H2>Installation</H2>
-      <CopyCommand cmd={installCmd(name)} label="Install command copied" className="max-w-xl" />
-      <P>Run <A href="/docs/installation">init</A> once per project first. Prefer copying by hand? Grab <A href={`${GITHUB_URL}/blob/main/${item.files[0].path}`}>{item.files[0].path}</A> and the helpers below — see <A href="/docs/manual-installation">Manual installation</A>.</P>
+      <InstallTabs name={name} className="max-w-xl" />
+      <P><b>doto-ui-cli:</b> run <A href="/docs/installation">init</A> once per project first. <b>shadcn:</b> works in any project with a <C>components.json</C>; the Doto theme and helpers come along automatically and the files land in <C>components/doto-ui/</C> (see <A href="/docs/installation#install-with-shadcn">Install with shadcn</A>). Prefer copying by hand? Grab <A href={`${GITHUB_URL}/blob/main/${item.files[0].path}`}>{item.files[0].path}</A> and the helpers below — see <A href="/docs/manual-installation">Manual installation</A>.</P>
 
       <H2>Files</H2>
       <P>With the default <C>doto.json</C>, <C>add {name}</C> writes:</P>

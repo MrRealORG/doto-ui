@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-/* Builds registry.json + registry/doto.css for the `dotoui` CLI.
+/* Builds registry.json + registry/doto.css for the `dotokit` CLI.
    Every src/kit/*.tsx with a `meta` export is a component; any local file a component imports
    (tokens, dotfont, dots, sfx, Glass…) becomes a shared helper that is copied once. */
 import fs from 'node:fs';

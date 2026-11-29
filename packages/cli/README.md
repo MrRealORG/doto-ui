@@ -1,13 +1,13 @@
-# dotokit
+# doto-ui-cli
 
 CLI for **[Doto UI](https://doto-ui.ahmadraza.cv)** — dot-matrix React components for Tailwind CSS v4, inspired by Nothing OS.
 Copies component source into your project, shadcn-style: you own the code.
 
 ```bash
-npx dotokit init                  # set up tokens, fonts, deps and doto.json
-npx dotokit add flip-clock dock   # add components (+ shared helpers, imports rewritten)
-npx dotokit add --all             # everything
-npx dotokit list                  # browse all components
+npx doto-ui-cli init                  # set up tokens, fonts, deps and doto.json
+npx doto-ui-cli add flip-clock dock   # add components (+ shared helpers, imports rewritten)
+npx doto-ui-cli add --all             # everything
+npx doto-ui-cli list                  # browse all components
 ```
 
 **Requirements:** React 18+/19, Tailwind CSS v4 (Vite or Next.js), Node 18+.

@@ -37,7 +37,7 @@ async function fetchText(url: string, tries = 3): Promise<string> {
   let last: unknown;
   for (let i = 0; i < tries; i++) {
     try {
-      const res = await fetch(url, { signal: AbortSignal.timeout(20_000), headers: { 'user-agent': 'dotokit-cli' } });
+      const res = await fetch(url, { signal: AbortSignal.timeout(20_000), headers: { 'user-agent': 'doto-ui-cli' } });
       if (res.status === 404) throw Object.assign(new Error(`404 Not Found: ${url}`), { fatal: true });
       if (!res.ok) throw new Error(`HTTP ${res.status} for ${url}`);
       return await res.text();

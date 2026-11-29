@@ -1,11 +1,11 @@
 {
-  "name": "dotokit",
-  "version": "0.1.0",
+  "name": "doto-ui-cli",
+  "version": "0.1.1",
   "description": "CLI for Doto UI \u2014 add dot-matrix React components (Tailwind CSS v4) to your project, shadcn-style.",
   "type": "module",
   "bin": {
-    "dotokit": "dist/index.js",
-    "dotoui": "dist/index.js"
+    "doto-ui-cli": "dist/index.js",
+    "doto-ui": "dist/index.js"
   },
   "files": [
     "dist"
@@ -33,6 +33,7 @@
     "components",
     "dot-matrix",
     "doto-ui",
+    "doto-ui-cli",
     "dotokit",
     "dotoui",
     "nothing-os",

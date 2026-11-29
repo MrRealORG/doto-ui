@@ -191,10 +191,10 @@ The fastest way in — a shadcn-style CLI that copies components straight into y
 Works with **React 18+/19** and **Tailwind CSS v4** on Vite or Next.js.
 
 ```bash
-npx dotokit init                      # detect your project, add the Doto tokens + fonts, write doto.json
-npx dotokit add flip-clock dock       # copy components + the helpers they need
-npx dotokit add --all                 # every component
-npx dotokit list                      # all components with one-line descriptions
+npx doto-ui-cli init                      # detect your project, add the Doto tokens + fonts, write doto.json
+npx doto-ui-cli add flip-clock dock       # copy components + the helpers they need
+npx doto-ui-cli add --all                 # every component
+npx doto-ui-cli list                      # all components with one-line descriptions
 ```
 
 - `init` finds your global stylesheet (the one with `@import "tailwindcss"`), writes `doto.css` beside it and imports it
@@ -251,7 +251,7 @@ src/
   views/        Overview, Icons, Widgets, Components, About pages
   lib/          icon set, code samples, Web Audio sound engine
 public/         images, favicon, OG image
-packages/cli/   the `dotokit` npx CLI (init / add / list)
+packages/cli/   the `doto-ui-cli` npx CLI (init / add / list)
 scripts/        registry builder (`npm run registry` → registry.json + registry/doto.css)
 ```
 

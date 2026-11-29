@@ -21,7 +21,7 @@ const log = {
   err: (m: string) => console.error(`${pc.red('✖')} ${m}`),
   step: (m: string) => console.log(`${pc.red('●')} ${pc.bold(m)}`),
 };
-const brand = () => console.log(`\n${pc.red('●')}${pc.bold(' doto')}${pc.dim('kit')} ${pc.dim('v' + VERSION)}\n`);
+const brand = () => console.log(`\n${pc.red('●')}${pc.bold(' doto')}${pc.dim('ui')} ${pc.dim('v' + VERSION)}\n`);
 
 class Cancelled extends Error {}
 const interactive = (yes: boolean) => !yes && Boolean(process.stdin.isTTY && process.stdout.isTTY);
@@ -32,10 +32,10 @@ async function ask<T>(v: Promise<T>): Promise<Exclude<T, symbol>> {
 }
 
 const HELP = `${pc.bold('Usage')}
-  npx dotokit ${pc.cyan('init')}                 set up Doto UI in a React + Tailwind v4 project
-  npx dotokit ${pc.cyan('add')} <name...>        copy components (and their helpers) into your project
-  npx dotokit ${pc.cyan('add')} --all            copy every component
-  npx dotokit ${pc.cyan('list')}                 show all components
+  npx doto-ui-cli ${pc.cyan('init')}                 set up Doto UI in a React + Tailwind v4 project
+  npx doto-ui-cli ${pc.cyan('add')} <name...>        copy components (and their helpers) into your project
+  npx doto-ui-cli ${pc.cyan('add')} --all            copy every component
+  npx doto-ui-cli ${pc.cyan('list')}                 show all components
 
 ${pc.bold('Options')}
   -y, --yes               accept defaults, no prompts
@@ -97,7 +97,7 @@ async function main(argv: string[]) {
       brand();
       return add(cwd, names, { yes, overwrite: Boolean(o.overwrite), all: Boolean(o.all), skipInstall: Boolean(o['skip-install']) }, getRegistry);
     default:
-      throw new Error(`Unknown command "${cmd}". Run ${pc.cyan('npx dotokit --help')}.`);
+      throw new Error(`Unknown command "${cmd}". Run ${pc.cyan('npx doto-ui-cli --help')}.`);
   }
 }
 
@@ -117,7 +117,7 @@ function list(src: RegistrySource) {
       console.log(`  ${pc.cyan(c.name.padEnd(pad))}${pc.dim(d)}`);
     }
   }
-  console.log(`\n${pc.dim('Add one with')} ${pc.cyan('npx dotokit add <name>')}\n`);
+  console.log(`\n${pc.dim('Add one with')} ${pc.cyan('npx doto-ui-cli add <name>')}\n`);
 }
 
 /* ───────── init ───────── */
@@ -179,7 +179,7 @@ async function init(cwd: string, o: { yes: boolean; overwrite: boolean; dir?: st
   log.ok(`Wrote ${pc.bold(CONFIG_FILE)}`);
 
   await deps(cwd, src.registry.dependencies, o.skipInstall);
-  console.log(`\n${pc.green('Ready.')} Next: ${pc.cyan('npx dotokit add flip-clock dock')}  ${pc.dim('·')}  ${pc.cyan('npx dotokit list')}`);
+  console.log(`\n${pc.green('Ready.')} Next: ${pc.cyan('npx doto-ui-cli add flip-clock dock')}  ${pc.dim('·')}  ${pc.cyan('npx doto-ui-cli list')}`);
   console.log(pc.dim('Light theme: set data-theme="light" on <html>. Accent: override --accent.') + '\n');
 }
 
@@ -198,7 +198,7 @@ async function deps(cwd: string, specs: string[], skip: boolean) {
 async function add(cwd: string, names: string[], o: { yes: boolean; overwrite: boolean; all: boolean; skipInstall: boolean },
   getRegistry: () => Promise<RegistrySource>) {
   const config = readConfig(cwd);
-  if (!config) throw new Error(`No ${CONFIG_FILE} in ${cwd}. Run ${pc.cyan('npx dotokit init')} first.`);
+  if (!config) throw new Error(`No ${CONFIG_FILE} in ${cwd}. Run ${pc.cyan('npx doto-ui-cli init')} first.`);
   const tty = interactive(o.yes);
   const src = await getRegistry();
   const reg = src.registry;
@@ -206,7 +206,7 @@ async function add(cwd: string, names: string[], o: { yes: boolean; overwrite: b
 
   let wanted = o.all ? components.map((c) => c.name) : names.map((n) => n.toLowerCase().replace(/\.tsx$/, ''));
   if (!wanted.length) {
-    if (!tty) throw new Error(`Name at least one component, e.g. ${pc.cyan('npx dotokit add flip-clock')} (or --all). See ${pc.cyan('npx dotokit list')}.`);
+    if (!tty) throw new Error(`Name at least one component, e.g. ${pc.cyan('npx doto-ui-cli add flip-clock')} (or --all). See ${pc.cyan('npx doto-ui-cli list')}.`);
     wanted = await ask(p.multiselect({ message: 'Which components?', required: true,
       options: components.map((c) => ({ value: c.name, label: c.name, hint: c.title })) }));
   }
@@ -216,7 +216,7 @@ async function add(cwd: string, names: string[], o: { yes: boolean; overwrite: b
       const s = suggest(reg, u);
       log.err(`Unknown component "${u}"${s.length ? ` — did you mean ${s.map((x) => pc.cyan(x)).join(', ')}?` : ''}`);
     }
-    throw new Error(`Nothing added. See ${pc.cyan('npx dotokit list')}.`);
+    throw new Error(`Nothing added. See ${pc.cyan('npx doto-ui-cli list')}.`);
   }
 
   // every registry file -> where it lives in this project, so imports can be re-pointed

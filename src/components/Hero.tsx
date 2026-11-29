@@ -4,6 +4,9 @@ import { ArrowUpRight } from 'lucide-react';
 import { ICON_COUNT } from '../lib/icons';
 import { WIDGET_COUNT } from '../lib/wcode';
 import { COMPONENT_COUNT } from '../lib/ccode';
+import CopyCommand from './CopyCommand';
+import { INIT_CMD, CLI_VERSION, NPM_URL } from '../lib/install';
+import { linkClick } from '../lib/router';
 
 /* 5×7 dot-matrix glyphs — drawn by us, so no font loading or pixel sampling */
 const FONT: Record<string, string[]> = {
@@ -245,15 +248,25 @@ export default function Hero() {
               <span><span className="text-fg">{COMPONENT_COUNT}</span> components</span>
             </div>
           </div>
-          <div className="flex items-center gap-2.5">
-            <button onClick={() => setTab('components')}
-              className="spring flex items-center gap-2 rounded-full bg-fg px-6 py-3 text-[13px] font-semibold text-bg hover:bg-accent hover:text-[#0a0a0a] active:scale-95">
-              Explore components <ArrowUpRight size={15} />
-            </button>
-            <button onClick={() => setTab('icons')}
-              className="spring rounded-full px-5 py-3 text-[13px] font-medium text-muted hover:bg-soft hover:text-fg active:scale-95">
-              Icons
-            </button>
+          <div className="flex w-full flex-col gap-3 sm:w-auto sm:items-end">
+            <div className="flex items-center justify-between gap-3 sm:justify-end">
+              <span className="lbl text-muted">Install</span>
+              <a href={NPM_URL} target="_blank" rel="noopener noreferrer"
+                className="rounded-full border border-line px-2 py-0.5 font-mono text-[10px] text-muted transition-colors hover:border-accent/60 hover:text-fg">
+                npm · doto-ui-cli@{CLI_VERSION}
+              </a>
+            </div>
+            <CopyCommand cmd={INIT_CMD} label="Init command copied" className="w-full sm:w-[320px]" />
+            <div className="flex items-center gap-2.5">
+              <button onClick={() => setTab('components')}
+                className="spring flex items-center gap-2 rounded-full bg-fg px-6 py-3 text-[13px] font-semibold text-bg hover:bg-accent hover:text-[#0a0a0a] active:scale-95">
+                Explore components <ArrowUpRight size={15} />
+              </button>
+              <a href="/docs" onClick={linkClick('/docs')}
+                className="spring rounded-full px-5 py-3 text-[13px] font-medium text-muted hover:bg-soft hover:text-fg active:scale-95">
+                Read the docs
+              </a>
+            </div>
           </div>
         </div>
       </div>

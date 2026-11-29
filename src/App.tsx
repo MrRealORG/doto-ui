@@ -19,6 +19,10 @@ import { COMPONENTS } from './lib/ccode';
 import { KIT_NODES } from './components/Kits';
 import { Copy, FileCode2 } from 'lucide-react';
 import SiteBackground from './components/SiteBackground';
+import { isInstallable } from './lib/install';
+import { usePath, setMeta, HOME_META } from './lib/router';
+import Docs from './views/docs/Docs';
+import { useEffect } from 'react';
 
 const DUR: Record<string, number> = {
   draw: 2.6, trace: 3.4, breathe: 3.2, heartbeat: 1.5, swing: 2.1, flicker: 2.6,
@@ -183,6 +187,7 @@ struct ${def.name}Glyph: View {
       tags: ['live', 'bento', 'web · android · ios'],
       preview: <Node />,
       codes: { web: w.web, android: w.android, ios: w.ios },
+      install: isInstallable(w.id) ? w.id : undefined,
     };
   }
 
@@ -199,6 +204,7 @@ struct ${def.name}Glyph: View {
       </div>
     ),
     codes: { web: c.web, android: c.android, ios: c.ios },
+    install: isInstallable(c.id) ? c.id : undefined,
   };
 }
 
@@ -206,13 +212,20 @@ struct ${def.name}Glyph: View {
 function Shell() {
   const s = useStore();
   const drawerData = useMemo(() => resolveDrawer(s), [s]);
+  const path = usePath();
+  const inDocs = path.startsWith('/docs');
+  useEffect(() => { if (!inDocs) setMeta(HOME_META.title, HOME_META.description, '/'); }, [inDocs]);
   return (
     <div className="relative isolate min-h-screen">
       <SiteBackground />
       <div className="relative z-[1] min-h-screen">
         <Nav />
-        {s.tab === 'icons' && <ControlBar />}
-        {s.tab === 'overview' ? (
+        {!inDocs && s.tab === 'icons' && <ControlBar />}
+        {inDocs ? (
+          <main key="docs" className="pt-[62px] pop-in">
+            <Docs path={path} />
+          </main>
+        ) : s.tab === 'overview' ? (
           <div key="overview" className="pop-in">
             <Overview />
           </div>

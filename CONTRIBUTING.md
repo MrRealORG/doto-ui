@@ -10,6 +10,8 @@ Thanks for wanting to help! Doto UI is a small, design-led project, so a little 
 - **Original work only.** Don't paste code, artwork or fonts you don't have the rights to share under MIT.
 - **Accessibility matters:** keyboard support, `aria-*` labels and `prefers-reduced-motion` where motion is heavy.
 
+Step-by-step guide to adding a component (with `npm run registry`): https://doto-ui.ahmadraza.cv/docs/contributing
+
 ## Getting started
 
 ```bash

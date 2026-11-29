@@ -2,6 +2,8 @@ import { useEffect, useState, type ReactNode } from 'react';
 import { X, Copy, Eye, Globe, Smartphone, Apple } from 'lucide-react';
 import { useStore } from '../store';
 import CodeBlock from './CodeBlock';
+import CopyCommand from './CopyCommand';
+import { linkClick } from '../lib/router';
 
 export interface DrawerView {
   title: string;
@@ -9,6 +11,8 @@ export interface DrawerView {
   tags: string[];
   preview: ReactNode;
   codes: { web: string; android: string; ios: string };
+  /** registry name when the piece can be installed with the CLI */
+  install?: string;
 }
 
 const T = [
@@ -55,6 +59,17 @@ export default function CodeDrawer({ data, onClose }: { data: DrawerView | null;
             <X size={16} />
           </button>
         </div>
+
+        {data.install && (
+          <div className="flex flex-col gap-2 border-b border-line px-5 py-3.5">
+            <div className="flex items-center justify-between">
+              <span className="lbl text-muted">Install</span>
+              <a href={`/docs/components/${data.install}`} onClick={linkClick(`/docs/components/${data.install}`, onClose)}
+                className="lbl text-muted hover:text-accent">Docs →</a>
+            </div>
+            <CopyCommand cmd={`npx doto-ui-cli add ${data.install}`} size="sm" label="Install command copied" />
+          </div>
+        )}
 
         <div className="flex items-center gap-1.5 px-5 py-3 border-b border-line overflow-x-auto">
           {T.map(({ id, label, icon: Icon }) => (

@@ -7,8 +7,9 @@
 **An open-source, dot-matrix React component library — inspired by Nothing OS.**
 Monochrome surfaces, one red accent, LED-style type and iOS-grade motion.
 
-[**Live demo**](https://doto-ui.ahmadraza.cv) · [Install with npx](#install-with-npx) · [Components](#components) · [Usage](#usage) · [Contributing](CONTRIBUTING.md)
+[**Live demo**](https://doto-ui.ahmadraza.cv) · [**Docs**](https://doto-ui.ahmadraza.cv/docs) · [Install with npx](#install-with-npx) · [Components](#components) · [Usage](#usage) · [Contributing](CONTRIBUTING.md)
 
+[![npm](https://img.shields.io/npm/v/doto-ui-cli?label=doto-ui-cli&color=ff1f2c&logo=npm)](https://www.npmjs.com/package/doto-ui-cli)
 ![React 19](https://img.shields.io/badge/React-19-000?logo=react&logoColor=white)
 ![Tailwind CSS 4](https://img.shields.io/badge/Tailwind_CSS-4-000?logo=tailwindcss&logoColor=white)
 ![Vite 7](https://img.shields.io/badge/Vite-7-000?logo=vite&logoColor=white)
@@ -37,9 +38,14 @@ reference ports for **Jetpack Compose** and **SwiftUI** in the code drawer.
 - 🌗 **Dark & light themes** with a swappable accent colour via CSS variables.
 - 📱 **Responsive** — works on desktop and mobile, touch included.
 
-## Live demo
+## Live demo & docs
 
-👉 **https://doto-ui.ahmadraza.cv**
+👉 **https://doto-ui.ahmadraza.cv** — live showcase
+
+📖 **https://doto-ui.ahmadraza.cv/docs** — documentation: [installation](https://doto-ui.ahmadraza.cv/docs/installation),
+[CLI reference](https://doto-ui.ahmadraza.cv/docs/cli), [theming](https://doto-ui.ahmadraza.cv/docs/theming),
+[Next.js](https://doto-ui.ahmadraza.cv/docs/nextjs), [manual install](https://doto-ui.ahmadraza.cv/docs/manual-installation)
+and a [page for every component](https://doto-ui.ahmadraza.cv/docs/components) with live preview, install command, files and usage.
 
 | Desktop | Mobile |
 | --- | --- |
@@ -206,6 +212,9 @@ npx doto-ui-cli list                      # all components with one-line descrip
   `--registry <path|url>` (use a local or custom `registry.json`), `--skip-install`.
 - Light theme: put `data-theme="light"` on `<html>`. Accent: override `--accent`.
 
+Full command and flag reference, Windows notes and troubleshooting: **[docs/cli](https://doto-ui.ahmadraza.cv/docs/cli)**.
+Every component's page shows its exact `add` command: **[docs/components](https://doto-ui.ahmadraza.cv/docs/components)**.
+
 Components are served from this repo's [`registry.json`](registry.json) (regenerate with `npm run registry` after changing
 `src/kit`). CLI source lives in [`packages/cli`](packages/cli).
 
@@ -249,15 +258,17 @@ src/
   kit/          one self-registering component per file (+ registry, tokens, dot font)
   components/   showcase shell: Hero, Nav, Kits, Widgets, CodeDrawer, launch film
   views/        Overview, Icons, Widgets, Components, About pages
+  views/docs/   the /docs section (pages, per-component docs generated from registry.json)
   lib/          icon set, code samples, Web Audio sound engine
 public/         images, favicon, OG image
 packages/cli/   the `doto-ui-cli` npx CLI (init / add / list)
-scripts/        registry builder (`npm run registry` → registry.json + registry/doto.css)
+scripts/        registry builder (`npm run registry` → registry.json + registry/doto.css), sitemap generator
 ```
 
 ## Contributing
 
-Ideas, bug reports and new components are welcome — see [CONTRIBUTING.md](CONTRIBUTING.md).
+Ideas, bug reports and new components are welcome — see [CONTRIBUTING.md](CONTRIBUTING.md) and the
+[contributing guide in the docs](https://doto-ui.ahmadraza.cv/docs/contributing) (how to add a component and run `npm run registry`).
 
 ## Credits
 

@@ -6,6 +6,9 @@ import { COMPONENT_COUNT } from '../lib/ccode';
 import { useStore } from '../store';
 import type { Tab } from '../store';
 import { ArrowUpRight } from 'lucide-react';
+import GetStarted from '../components/GetStarted';
+import { NPM_URL } from '../lib/install';
+import { linkClick } from '../lib/router';
 
 /* static glyph rivers: only the container transforms, so it costs ~nothing */
 function Marquee({ from, dur, rev, dotted }: { from: number; dur: string; rev?: boolean; dotted?: boolean }) {
@@ -50,6 +53,8 @@ export default function Overview() {
         <Marquee from={140} dur="75s" rev dotted />
       </section>
 
+      <GetStarted />
+
       {/* index */}
       <section className="mx-auto mt-16 max-w-[1280px] px-5 sm:mt-20 sm:px-8">
         <div className="mb-2 flex items-center justify-between">
@@ -79,6 +84,7 @@ export default function Overview() {
   );
 }
 export function Footer() {
+  const { setTab } = useStore();
   return (
     <footer className="mx-auto mt-28 max-w-[1280px] px-5 pb-16 sm:px-8">
       <div className="flex flex-col items-start justify-between gap-8 border-t border-line/80 pt-12 sm:flex-row sm:items-center">
@@ -131,7 +137,10 @@ export function Footer() {
         <p>
           Made by Ahmad Raza (MrReal) ·{' '}
           <a href="https://ahmadraza.cv" target="_blank" rel="noopener" className="text-fg hover:text-accent">ahmadraza.cv</a> ·{' '}
-          <a href="https://github.com/MrRealORG/doto-ui" target="_blank" rel="noopener" className="text-fg hover:text-accent">GitHub</a>
+          <a href="https://github.com/MrRealORG/doto-ui" target="_blank" rel="noopener" className="text-fg hover:text-accent">GitHub</a> ·{' '}
+          <a href={NPM_URL} target="_blank" rel="noopener" className="text-fg hover:text-accent">npm</a> ·{' '}
+          <a href="/docs" onClick={linkClick('/docs')} className="text-fg hover:text-accent">Docs</a> ·{' '}
+          <a href="/" onClick={linkClick('/', () => setTab('about'))} className="text-fg hover:text-accent">About</a>
           {' '}· MIT License
         </p>
         <p className="max-w-md text-[10px] leading-relaxed text-muted/60 sm:text-right">

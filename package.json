@@ -5,7 +5,7 @@
   "description": "Dot-matrix React component library inspired by Nothing OS \u2014 React 19, Vite 7, Tailwind CSS 4.",
   "license": "MIT",
   "author": "Ahmad Raza (MrReal) <https://ahmadraza.cv>",
-  "homepage": "https://doto-ui.pklauncher.workers.dev",
+  "homepage": "https://doto-ui.ahmadraza.cv",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/MrRealORG/doto-ui.git"

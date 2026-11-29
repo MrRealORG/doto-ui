@@ -1,3 +1,3 @@
 User-agent: *
 Allow: /
-Sitemap: https://doto-ui.pklauncher.workers.dev/sitemap.xml
+Sitemap: https://doto-ui.ahmadraza.cv/sitemap.xml

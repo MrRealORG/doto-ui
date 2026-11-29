@@ -7,7 +7,7 @@
 **An open-source, dot-matrix React component library — inspired by Nothing OS.**
 Monochrome surfaces, one red accent, LED-style type and iOS-grade motion.
 
-[**Live demo**](https://doto-ui.pklauncher.workers.dev) · [Components](#components) · [Usage](#usage) · [Contributing](CONTRIBUTING.md)
+[**Live demo**](https://doto-ui.ahmadraza.cv) · [Components](#components) · [Usage](#usage) · [Contributing](CONTRIBUTING.md)
 
 ![React 19](https://img.shields.io/badge/React-19-000?logo=react&logoColor=white)
 ![Tailwind CSS 4](https://img.shields.io/badge/Tailwind_CSS-4-000?logo=tailwindcss&logoColor=white)
@@ -39,7 +39,7 @@ reference ports for **Jetpack Compose** and **SwiftUI** in the code drawer.
 
 ## Live demo
 
-👉 **https://doto-ui.pklauncher.workers.dev**
+👉 **https://doto-ui.ahmadraza.cv**
 
 | Desktop | Mobile |
 | --- | --- |

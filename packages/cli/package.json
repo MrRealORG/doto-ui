@@ -1,0 +1,57 @@
+{
+  "name": "dotoui",
+  "version": "0.1.0",
+  "description": "CLI for Doto UI — add dot-matrix React components (Tailwind CSS v4) to your project, shadcn-style.",
+  "type": "module",
+  "bin": {
+    "dotoui": "dist/index.js"
+  },
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "tsup",
+    "dev": "tsup --watch",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "prepublishOnly": "npm run typecheck && npm test && npm run build"
+  },
+  "license": "MIT",
+  "author": "Ahmad Raza (MrReal) <hello@ahmadraza.cv>",
+  "homepage": "https://doto-ui.ahmadraza.cv",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/MrRealORG/doto-ui.git",
+    "directory": "packages/cli"
+  },
+  "bugs": {
+    "url": "https://github.com/MrRealORG/doto-ui/issues"
+  },
+  "keywords": [
+    "doto-ui",
+    "dotoui",
+    "cli",
+    "react",
+    "tailwindcss",
+    "tailwind-v4",
+    "components",
+    "ui",
+    "shadcn",
+    "dot-matrix",
+    "nothing-os"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "devDependencies": {
+    "@clack/prompts": "^1.9.0",
+    "@types/node": "^22.19.17",
+    "picocolors": "^1.1.1",
+    "tsup": "^9.0.0",
+    "typescript": "^5.9.3",
+    "vitest": "^5.1.2"
+  }
+}

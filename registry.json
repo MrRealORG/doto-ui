@@ -1,0 +1,1540 @@
+{
+  "name": "doto-ui",
+  "version": "1.0.0",
+  "homepage": "https://doto-ui.ahmadraza.cv",
+  "css": {
+    "path": "registry/doto.css",
+    "fontImport": "@import url('https://fonts.googleapis.com/css2?family=Doto:ROND,wght@0..100,100..900&family=Inter:wght@400..700&family=JetBrains+Mono:wght@400;500;600&display=swap');"
+  },
+  "dependencies": [
+    "clsx@2.1.1",
+    "tailwind-merge@3.4.0",
+    "lucide-react@^1.59.0"
+  ],
+  "items": [
+    {
+      "name": "activity-rings",
+      "type": "component",
+      "title": "Triple Activity Rings",
+      "description": "iOS Health concentric progress rings tracking Move, Exercise and Stand metrics with reactive fluid spring transitions.",
+      "group": "widget",
+      "files": [
+        {
+          "path": "src/kit/activity-rings.tsx",
+          "target": "activity-rings.tsx",
+          "type": "component"
+        }
+      ],
+      "dependencies": [],
+      "helpers": [
+        "dots",
+        "sfx"
+      ]
+    },
+    {
+      "name": "ai-image-gen",
+      "type": "component",
+      "title": "AI Image Generation",
+      "description": "Interactive dot matrix canvas that calculates neural pixel weights and reveals visuals on tap or cursor proximity.",
+      "group": "motion",
+      "files": [
+        {
+          "path": "src/kit/ai-image-gen.tsx",
+          "target": "ai-image-gen.tsx",
+          "type": "component"
+        }
+      ],
+      "dependencies": [],
+      "helpers": [
+        "sfx"
+      ]
+    },
+    {
+      "name": "audio-route-hub",
+      "type": "component",
+      "title": "Hardware Audio Routing Hub",
+      "description": "Multi-channel audio mixing board managing simultaneous earpiece, stereo and haptic transducer volume levels.",
+      "group": "controls",
+      "files": [
+        {
+          "path": "src/kit/audio-route-hub.tsx",
+          "target": "audio-route-hub.tsx",
+          "type": "component"
+        }
+      ],
+      "dependencies": [],
+      "helpers": [
+        "dots",
+        "sfx"
+      ]
+    },
+    {
+      "name": "audio-visualizer",
+      "type": "component",
+      "title": "Spatial Audio Studio",
+      "description": "12-band live synthesized audio spectrum equalizer with iOS-style noise cancellation mode switcher.",
+      "group": "widget",
+      "files": [
+        {
+          "path": "src/kit/audio-visualizer.tsx",
+          "target": "audio-visualizer.tsx",
+          "type": "component"
+        }
+      ],
+      "dependencies": [],
+      "helpers": [
+        "dots",
+        "sfx"
+      ]
+    },
+    {
+      "name": "aurora",
+      "type": "component",
+      "title": "Aurora Field",
+      "description": "Four additive light blobs drifting on lissajous paths, composited over a scanline grain.",
+      "group": "motion",
+      "files": [
+        {
+          "path": "src/kit/aurora.tsx",
+          "target": "aurora.tsx",
+          "type": "component"
+        }
+      ],
+      "dependencies": [],
+      "helpers": []
+    },
+    {
+      "name": "blur-text",
+      "type": "component",
+      "title": "Blur Reveal",
+      "description": "A display word resolves from soft blur to sharp focus with a subtle scale, on demand.",
+      "group": "motion",
+      "files": [
+        {
+          "path": "src/kit/blur-text.tsx",
+          "target": "blur-text.tsx",
+          "type": "component"
+        }
+      ],
+      "dependencies": [],
+      "helpers": [
+        "sfx"
+      ]
+    },
+    {
+      "name": "card-deck",
+      "type": "component",
+      "title": "3D Card Deck",
+      "description": "Three photo cards at different Z depths with rotation — tap the top card to cycle, or tap a lower card to raise it.",
+      "group": "depth",
+      "files": [
+        {
+          "path": "src/kit/card-deck.tsx",
+          "target": "card-deck.tsx",
+          "type": "component"
+        }
+      ],
+      "dependencies": [],
+      "helpers": [
+        "sfx",
+        "tokens"
+      ]
+    },
+    {
+      "name": "count-up",
+      "type": "component",
+      "title": "Count Up",
+      "description": "A number eases up from zero to a target with an ease-out curve — with selectable targets.",
+      "group": "motion",
+      "files": [
+        {
+          "path": "src/kit/count-up.tsx",
+          "target": "count-up.tsx",
+          "type": "component"
+        }
+      ],
+      "dependencies": [],
+      "helpers": [
+        "sfx"
+      ]
+    },
+    {
+      "name": "cover-flow",
+      "type": "component",
+      "title": "Cover Flow",
+      "description": "Swipe through 3D-tilted covers with reflections. Snaps to the nearest album on release.",
+      "group": "cards",
+      "files": [
+        {
+          "path": "src/kit/cover-flow.tsx",
+          "target": "cover-flow.tsx",
+          "type": "component"
+        }
+      ],
+      "dependencies": [
+        "lucide-react@^1.59.0"
+      ],
+      "helpers": [
+        "tokens"
+      ]
+    },
+    {
+      "name": "cryo-cooler",
+      "type": "component",
+      "title": "Cryo Cooling Unit",
+      "description": "Interactive dot-matrix thermal dissipation widget with variable RPM tachometer fan and real-time core chilling.",
+      "group": "widget",
+      "files": [
+        {
+          "path": "src/kit/cryo-cooler.tsx",
+          "target": "cryo-cooler.tsx",
+          "type": "component"
+        }
+      ],
+      "dependencies": [],
+      "helpers": [
+        "dots",
+        "sfx"
+      ]
+    },
+    {
+      "name": "depth-text",
+      "type": "component",
+      "title": "Extruded 3D Text",
+      "description": "Display type extruded from ten stacked layers that tilt on two axes — collapse it flat on demand.",
+      "group": "depth",
+      "files": [
+        {
+          "path": "src/kit/depth-text.tsx",
+          "target": "depth-text.tsx",
+          "type": "component"
+        }
+      ],
+      "dependencies": [],
+      "helpers": [
+        "sfx",
+        "tokens"
+      ]
+    },
+    {
+      "name": "dock",
+      "type": "component",
+      "title": "Magnify Dock",
+      "description": "Icons swell with a gaussian falloff around the pointer. Click to launch — it bounces.",
+      "group": "nav",
+      "files": [
+        {
+          "path": "src/kit/dock.tsx",
+          "target": "dock.tsx",
+          "type": "component"
+        }
+      ],
+      "dependencies": [
+        "lucide-react@^1.59.0"
+      ],
+      "helpers": [
+        "tokens"
+      ]
+    },
+    {
+      "name": "dot-canvas",
+      "type": "component",
+      "title": "Dot Matrix Canvas",
+      "description": "Live canvas dot field — cursor lens, generation sweep, and a shockwave that resolves into a glyph.",
+      "group": "motion",
+      "files": [
+        {
+          "path": "src/kit/dot-canvas.tsx",
+          "target": "dot-canvas.tsx",
+          "type": "component"
+        }
+      ],
+      "dependencies": [],
+      "helpers": [
+        "sfx"
+      ]
+    },
+    {
+      "name": "dot-lens",
+      "type": "component",
+      "title": "Dot Lens",
+      "description": "A dot field that swells under the pointer and reveals a hidden glyph. Idles on a lissajous.",
+      "group": "motion",
+      "files": [
+        {
+          "path": "src/kit/dot-lens.tsx",
+          "target": "dot-lens.tsx",
+          "type": "component"
+        }
+      ],
+      "dependencies": [],
+      "helpers": [
+        "dotfont"
+      ]
+    },
+    {
+      "name": "dot-marquee",
+      "type": "component",
+      "title": "LED Marquee",
+      "description": "Type anything — it scrolls across a dot-matrix sign, one LED column per tick.",
+      "group": "motion",
+      "files": [
+        {
+          "path": "src/kit/dot-marquee.tsx",
+          "target": "dot-marquee.tsx",
+          "type": "component"
+        }
+      ],
+      "dependencies": [],
+      "helpers": [
+        "dotfont",
+        "tokens"
+      ]
+    },
+    {
+      "name": "ear-battery",
+      "type": "component",
+      "title": "Ear Battery",
+      "description": "Per-bud battery as dot cells — the case charges live.",
+      "group": "widget",
+      "files": [
+        {
+          "path": "src/kit/ear-battery.tsx",
+          "target": "ear-battery.tsx",
+          "type": "component"
+        }
+      ],
+      "dependencies": [
+        "lucide-react@^1.59.0"
+      ],
+      "helpers": [
+        "tokens"
+      ]
+    },
+    {
+      "name": "elastic-slider",
+      "type": "component",
+      "title": "Elastic Slider",
+      "description": "A glass thumb stretches past the rail edges and springs back; detents tick as you cross.",
+      "group": "controls",
+      "files": [
+        {
+          "path": "src/kit/elastic-slider.tsx",
+          "target": "elastic-slider.tsx",
+          "type": "component"
+        }
+      ],
+      "dependencies": [],
+      "helpers": [
+        "glass",
+        "sfx",
+        "tokens"
+      ]
+    },
+    {
+      "name": "flip-clock",
+      "type": "component",
+      "title": "Flip Clock",
+      "description": "Split-flap digits: the old half falls, the new half lands — 600ms per flip.",
+      "group": "motion",
+      "files": [
+        {
+          "path": "src/kit/flip-clock.tsx",
+          "target": "flip-clock.tsx",
+          "type": "component"
+        }
+      ],
+      "dependencies": [],
+      "helpers": [
+        "tokens"
+      ]
+    },
+    {
+      "name": "flow-lines",
+      "type": "component",
+      "title": "Signal Flow",
+      "description": "Nine woven sine strands with a bright node travelling along each — additive blended canvas.",
+      "group": "motion",
+      "files": [
+        {
+          "path": "src/kit/flow-lines.tsx",
+          "target": "flow-lines.tsx",
+          "type": "component"
+        }
+      ],
+      "dependencies": [],
+      "helpers": []
+    },
+    {
+      "name": "glitch-text",
+      "type": "component",
+      "title": "Glitch Text",
+      "description": "RGB-split tear with scanlines and a per-character scramble decode. Hold to swap lines.",
+      "group": "motion",
+      "files": [
+        {
+          "path": "src/kit/glitch-text.tsx",
+          "target": "glitch-text.tsx",
+          "type": "component"
+        }
+      ],
+      "dependencies": [],
+      "helpers": [
+        "sfx"
+      ]
+    },
+    {
+      "name": "glyph-progress",
+      "type": "component",
+      "title": "Glyph Progress",
+      "description": "Delivery progress on the phone-back LED strip. Tap to restart.",
+      "group": "widget",
+      "files": [
+        {
+          "path": "src/kit/glyph-progress.tsx",
+          "target": "glyph-progress.tsx",
+          "type": "component"
+        }
+      ],
+      "dependencies": [],
+      "helpers": [
+        "tokens"
+      ]
+    },
+    {
+      "name": "goo-switch",
+      "type": "component",
+      "title": "Goo Switch",
+      "description": "Organic liquid metaball switch with SVG alpha threshold filtering, dual-droplet elasticity, and iOS click haptics.",
+      "group": "controls",
+      "files": [
+        {
+          "path": "src/kit/goo-switch.tsx",
+          "target": "goo-switch.tsx",
+          "type": "component"
+        }
+      ],
+      "dependencies": [],
+      "helpers": [
+        "sfx",
+        "tokens"
+      ]
+    },
+    {
+      "name": "gradient-text",
+      "type": "component",
+      "title": "Gradient Text",
+      "description": "A gradient fill scrolls continuously along the glyphs — with switchable palettes.",
+      "group": "motion",
+      "files": [
+        {
+          "path": "src/kit/gradient-text.tsx",
+          "target": "gradient-text.tsx",
+          "type": "component"
+        }
+      ],
+      "dependencies": [],
+      "helpers": [
+        "sfx"
+      ]
+    },
+    {
+      "name": "hold-confirm",
+      "type": "component",
+      "title": "Hold to Confirm",
+      "description": "Destructive action guarded by a 1.3s press. Release early and it springs back.",
+      "group": "feedback",
+      "files": [
+        {
+          "path": "src/kit/hold-confirm.tsx",
+          "target": "hold-confirm.tsx",
+          "type": "component"
+        }
+      ],
+      "dependencies": [
+        "lucide-react@^1.59.0"
+      ],
+      "helpers": [
+        "tokens"
+      ]
+    },
+    {
+      "name": "holo-panel",
+      "type": "component",
+      "title": "Holographic Panel",
+      "description": "A 2.5D glass panel that tilts in 3D with pointer-tracked specular, foil iridescence and three parallax layers.",
+      "group": "depth",
+      "files": [
+        {
+          "path": "src/kit/holo-panel.tsx",
+          "target": "holo-panel.tsx",
+          "type": "component"
+        }
+      ],
+      "dependencies": [],
+      "helpers": [
+        "glass",
+        "sfx",
+        "tokens"
+      ]
+    },
+    {
+      "name": "image-glass",
+      "type": "component",
+      "title": "Glass Gallery",
+      "description": "Generated macro photography behind a tilting 3D glass card with specular sheen — thumbnails switch images.",
+      "group": "depth",
+      "files": [
+        {
+          "path": "src/kit/image-glass.tsx",
+          "target": "image-glass.tsx",
+          "type": "component"
+        }
+      ],
+      "dependencies": [],
+      "helpers": [
+        "glass",
+        "sfx",
+        "tokens"
+      ]
+    },
+    {
+      "name": "interactive-dot-grid",
+      "type": "component",
+      "title": "Interactive Dot Grid",
+      "description": "Physics-driven dot pattern matrix with cursor repulsion, acoustic wave clicks, and elastic settling springs.",
+      "group": "motion",
+      "files": [
+        {
+          "path": "src/kit/interactive-dot-grid.tsx",
+          "target": "interactive-dot-grid.tsx",
+          "type": "component"
+        }
+      ],
+      "dependencies": [],
+      "helpers": [
+        "sfx"
+      ]
+    },
+    {
+      "name": "lamp-switch",
+      "type": "component",
+      "title": "Pull-Cord Lamp",
+      "description": "Drag the bead down and let go — the cord bounces back and the glyph light toggles.",
+      "group": "controls",
+      "files": [
+        {
+          "path": "src/kit/lamp-switch.tsx",
+          "target": "lamp-switch.tsx",
+          "type": "component"
+        }
+      ],
+      "dependencies": [],
+      "helpers": [
+        "tokens"
+      ]
+    },
+    {
+      "name": "like-burst",
+      "type": "component",
+      "title": "Like Burst",
+      "description": "Twelve dots burst from the heart; the counter rolls up or down to match.",
+      "group": "feedback",
+      "files": [
+        {
+          "path": "src/kit/like-burst.tsx",
+          "target": "like-burst.tsx",
+          "type": "component"
+        }
+      ],
+      "dependencies": [
+        "lucide-react@^1.59.0"
+      ],
+      "helpers": [
+        "tokens"
+      ]
+    },
+    {
+      "name": "liquid-ether",
+      "type": "component",
+      "title": "Liquid Ether",
+      "description": "Cursor-stirred liquid color field with three palettes and an energy control.",
+      "group": "motion",
+      "files": [
+        {
+          "path": "src/kit/liquid-ether.tsx",
+          "target": "liquid-ether.tsx",
+          "type": "component"
+        }
+      ],
+      "dependencies": [],
+      "helpers": [
+        "sfx",
+        "tokens"
+      ]
+    },
+    {
+      "name": "liquid-switch",
+      "type": "component",
+      "title": "Liquid Switch",
+      "description": "iOS 26 liquid glass track with fluid thumb elongation, internal track notches, and dot-matrix LED glow.",
+      "group": "controls",
+      "files": [
+        {
+          "path": "src/kit/liquid-switch.tsx",
+          "target": "liquid-switch.tsx",
+          "type": "component"
+        }
+      ],
+      "dependencies": [],
+      "helpers": [
+        "sfx",
+        "tokens"
+      ]
+    },
+    {
+      "name": "long-press",
+      "type": "component",
+      "title": "Long-Press Menu",
+      "description": "Hold for 420ms — the card shrinks under a filling ring, then actions spring out.",
+      "group": "lists",
+      "files": [
+        {
+          "path": "src/kit/long-press.tsx",
+          "target": "long-press.tsx",
+          "type": "component"
+        }
+      ],
+      "dependencies": [
+        "lucide-react@^1.59.0"
+      ],
+      "helpers": [
+        "tokens"
+      ]
+    },
+    {
+      "name": "magnetic-target",
+      "type": "component",
+      "title": "Magnetic Target Field",
+      "description": "Interactive physics-based magnetic attraction target that tracks cursor velocity with elastic snapback.",
+      "group": "motion",
+      "files": [
+        {
+          "path": "src/kit/magnetic-target.tsx",
+          "target": "magnetic-target.tsx",
+          "type": "component"
+        }
+      ],
+      "dependencies": [],
+      "helpers": [
+        "sfx",
+        "tokens"
+      ]
+    },
+    {
+      "name": "mechanical-keycap",
+      "type": "component",
+      "title": "Mechanical Keycap Button",
+      "description": "3D mechanical keyboard switch button with key travel, LED underglow, physical keyboard detection, and dual-transient clack sound.",
+      "group": "controls",
+      "files": [
+        {
+          "path": "src/kit/mechanical-keycap.tsx",
+          "target": "mechanical-keycap.tsx",
+          "type": "component"
+        }
+      ],
+      "dependencies": [],
+      "helpers": [
+        "sfx",
+        "tokens"
+      ]
+    },
+    {
+      "name": "modal-dialog",
+      "type": "component",
+      "title": "Haptic Modal Prompt",
+      "description": "Spring-loaded popup dialog window with selectable system configurations and multi-channel audio confirmation.",
+      "group": "feedback",
+      "files": [
+        {
+          "path": "src/kit/modal-dialog.tsx",
+          "target": "modal-dialog.tsx",
+          "type": "component"
+        }
+      ],
+      "dependencies": [],
+      "helpers": [
+        "dots",
+        "sfx"
+      ]
+    },
+    {
+      "name": "morph-menu",
+      "type": "component",
+      "title": "Morph Menu",
+      "description": "A pill that swells into a squircle panel, then melts back into a confirmation.",
+      "group": "nav",
+      "files": [
+        {
+          "path": "src/kit/morph-menu.tsx",
+          "target": "morph-menu.tsx",
+          "type": "component"
+        }
+      ],
+      "dependencies": [
+        "lucide-react@^1.59.0"
+      ],
+      "helpers": [
+        "tokens"
+      ]
+    },
+    {
+      "name": "parallax-depth",
+      "type": "component",
+      "title": "Parallax Depth",
+      "description": "Five ridges on real 3D planes pan at different rates — with a manual scrub so it works without a pointer.",
+      "group": "depth",
+      "files": [
+        {
+          "path": "src/kit/parallax-depth.tsx",
+          "target": "parallax-depth.tsx",
+          "type": "component"
+        }
+      ],
+      "dependencies": [],
+      "helpers": [
+        "sfx",
+        "tokens"
+      ]
+    },
+    {
+      "name": "particle-type",
+      "type": "component",
+      "title": "Particle Type",
+      "description": "Editable dot-matrix text assembles from a particle cloud; cursor repels the dots, click to scatter.",
+      "group": "motion",
+      "files": [
+        {
+          "path": "src/kit/particle-type.tsx",
+          "target": "particle-type.tsx",
+          "type": "component"
+        }
+      ],
+      "dependencies": [],
+      "helpers": [
+        "dotfont",
+        "sfx"
+      ]
+    },
+    {
+      "name": "particles",
+      "type": "component",
+      "title": "Particle Constellation",
+      "description": "A drifting particle network with proximity links and cursor repulsion — a live density-tunable canvas.",
+      "group": "motion",
+      "files": [
+        {
+          "path": "src/kit/particles.tsx",
+          "target": "particles.tsx",
+          "type": "component"
+        }
+      ],
+      "dependencies": [],
+      "helpers": [
+        "sfx"
+      ]
+    },
+    {
+      "name": "passcode-keypad",
+      "type": "component",
+      "title": "Passcode Keypad",
+      "description": "Interactive 3×4 iOS keypad with alphanumeric sub-labels, 4-dot PIN verification, shake-on-error, and mechanical click sound.",
+      "group": "inputs",
+      "files": [
+        {
+          "path": "src/kit/passcode-keypad.tsx",
+          "target": "passcode-keypad.tsx",
+          "type": "component"
+        }
+      ],
+      "dependencies": [
+        "lucide-react@^1.59.0"
+      ],
+      "helpers": [
+        "glass",
+        "sfx",
+        "tokens"
+      ]
+    },
+    {
+      "name": "password",
+      "type": "component",
+      "title": "Password Strength",
+      "description": "Four rules, four segments. Each met rule ticks itself off and fills the meter.",
+      "group": "inputs",
+      "files": [
+        {
+          "path": "src/kit/password.tsx",
+          "target": "password.tsx",
+          "type": "component"
+        }
+      ],
+      "dependencies": [
+        "lucide-react@^1.59.0"
+      ],
+      "helpers": [
+        "tokens"
+      ]
+    },
+    {
+      "name": "pixel-reveal",
+      "type": "component",
+      "title": "Pixel Dissolve",
+      "description": "A randomized pixel dissolve — squares shrink then shatter into four fragments flying apart.",
+      "group": "motion",
+      "files": [
+        {
+          "path": "src/kit/pixel-reveal.tsx",
+          "target": "pixel-reveal.tsx",
+          "type": "component"
+        }
+      ],
+      "dependencies": [],
+      "helpers": [
+        "sfx"
+      ]
+    },
+    {
+      "name": "pixel-snow",
+      "type": "component",
+      "title": "Pixel Snow",
+      "description": "Pixel-art snow with adjustable density, wind, and pause controls.",
+      "group": "motion",
+      "files": [
+        {
+          "path": "src/kit/pixel-snow.tsx",
+          "target": "pixel-snow.tsx",
+          "type": "component"
+        }
+      ],
+      "dependencies": [],
+      "helpers": [
+        "sfx",
+        "tokens"
+      ]
+    },
+    {
+      "name": "power-matrix",
+      "type": "component",
+      "title": "Power Matrix & Battery Hub",
+      "description": "Real-time wattage power distribution monitor with hardware 8-cell LED bar and application drain telemetry.",
+      "group": "widget",
+      "files": [
+        {
+          "path": "src/kit/power-matrix.tsx",
+          "target": "power-matrix.tsx",
+          "type": "component"
+        }
+      ],
+      "dependencies": [],
+      "helpers": [
+        "dots",
+        "sfx"
+      ]
+    },
+    {
+      "name": "pricing",
+      "type": "component",
+      "title": "Pricing Toggle",
+      "description": "Monthly / yearly switch with odometer digits that roll to the new price.",
+      "group": "cards",
+      "files": [
+        {
+          "path": "src/kit/pricing.tsx",
+          "target": "pricing.tsx",
+          "type": "component"
+        }
+      ],
+      "dependencies": [
+        "lucide-react@^1.59.0"
+      ],
+      "helpers": [
+        "tokens"
+      ]
+    },
+    {
+      "name": "pull-refresh",
+      "type": "component",
+      "title": "Pull to Refresh",
+      "description": "Drag the list down — eight dots fill as you pull, then spin while it syncs.",
+      "group": "feedback",
+      "files": [
+        {
+          "path": "src/kit/pull-refresh.tsx",
+          "target": "pull-refresh.tsx",
+          "type": "component"
+        }
+      ],
+      "dependencies": [],
+      "helpers": [
+        "tokens"
+      ]
+    },
+    {
+      "name": "range-slider",
+      "type": "component",
+      "title": "Dual Range",
+      "description": "Two thumbs on one rail. The nearest handle grabs, and they never cross.",
+      "group": "controls",
+      "files": [
+        {
+          "path": "src/kit/range-slider.tsx",
+          "target": "range-slider.tsx",
+          "type": "component"
+        }
+      ],
+      "dependencies": [],
+      "helpers": [
+        "tokens"
+      ]
+    },
+    {
+      "name": "reactions",
+      "type": "component",
+      "title": "Reaction Bar",
+      "description": "Hold the + (or tap) — emoji stagger out of a pill; your pick floats up and counts tick.",
+      "group": "lists",
+      "files": [
+        {
+          "path": "src/kit/reactions.tsx",
+          "target": "reactions.tsx",
+          "type": "component"
+        }
+      ],
+      "dependencies": [],
+      "helpers": [
+        "tokens"
+      ]
+    },
+    {
+      "name": "reorder-list",
+      "type": "component",
+      "title": "Reorder List",
+      "description": "Drag the grip — siblings spring aside as you pass them. Arrow keys work too.",
+      "group": "lists",
+      "files": [
+        {
+          "path": "src/kit/reorder-list.tsx",
+          "target": "reorder-list.tsx",
+          "type": "component"
+        }
+      ],
+      "dependencies": [
+        "lucide-react@^1.59.0"
+      ],
+      "helpers": [
+        "tokens"
+      ]
+    },
+    {
+      "name": "ride",
+      "type": "component",
+      "title": "Ride Tracker",
+      "description": "The car follows the route with SVG motion while the traveled path fills in red.",
+      "group": "cards",
+      "files": [
+        {
+          "path": "src/kit/ride.tsx",
+          "target": "ride.tsx",
+          "type": "component"
+        }
+      ],
+      "dependencies": [
+        "lucide-react@^1.59.0"
+      ],
+      "helpers": [
+        "tokens"
+      ]
+    },
+    {
+      "name": "ring-carousel",
+      "type": "component",
+      "title": "3D Ring Carousel",
+      "description": "Six cards orbit on a real 3D cylinder — drag to spin, arrows to step, or let it auto-rotate.",
+      "group": "depth",
+      "files": [
+        {
+          "path": "src/kit/ring-carousel.tsx",
+          "target": "ring-carousel.tsx",
+          "type": "component"
+        }
+      ],
+      "dependencies": [
+        "lucide-react@^1.59.0"
+      ],
+      "helpers": [
+        "sfx",
+        "tokens"
+      ]
+    },
+    {
+      "name": "ringtone-matrix",
+      "type": "component",
+      "title": "Glyph Ringtone Composer",
+      "description": "Four-voice 16-step sequencer with editable patterns, tempo, volume and synthetic Glyph tones.",
+      "group": "controls",
+      "files": [
+        {
+          "path": "src/kit/ringtone-matrix.tsx",
+          "target": "ringtone-matrix.tsx",
+          "type": "component"
+        }
+      ],
+      "dependencies": [
+        "lucide-react@^1.59.0"
+      ],
+      "helpers": [
+        "dots",
+        "sfx",
+        "tokens"
+      ]
+    },
+    {
+      "name": "ripple",
+      "type": "component",
+      "title": "Ripple Pulse",
+      "description": "Expanding ripple rings emitted from the cursor — click to pulse, move to trail ripples across the surface.",
+      "group": "motion",
+      "files": [
+        {
+          "path": "src/kit/ripple.tsx",
+          "target": "ripple.tsx",
+          "type": "component"
+        }
+      ],
+      "dependencies": [],
+      "helpers": [
+        "sfx"
+      ]
+    },
+    {
+      "name": "scramble",
+      "type": "component",
+      "title": "Text Scramble",
+      "description": "Words decode letter by letter through random glyphs. Hover the pill to decrypt it.",
+      "group": "motion",
+      "files": [
+        {
+          "path": "src/kit/scramble.tsx",
+          "target": "scramble.tsx",
+          "type": "component"
+        }
+      ],
+      "dependencies": [],
+      "helpers": [
+        "tokens"
+      ]
+    },
+    {
+      "name": "scrubber",
+      "type": "component",
+      "title": "Waveform Scrubber",
+      "description": "Audio waveform scrub rail with pointer tracking, acoustic tick haptics, and live playhead timestamp.",
+      "group": "controls",
+      "files": [
+        {
+          "path": "src/kit/scrubber.tsx",
+          "target": "scrubber.tsx",
+          "type": "component"
+        }
+      ],
+      "dependencies": [
+        "lucide-react@^1.59.0"
+      ],
+      "helpers": [
+        "sfx",
+        "tokens"
+      ]
+    },
+    {
+      "name": "sensor-hud",
+      "type": "component",
+      "title": "Hardware Sensor HUD",
+      "description": "Realtime telemetry diagnostic monitor reading core temperatures, NPU TOPS and wireless transceiver levels.",
+      "group": "widget",
+      "files": [
+        {
+          "path": "src/kit/sensor-hud.tsx",
+          "target": "sensor-hud.tsx",
+          "type": "component"
+        }
+      ],
+      "dependencies": [],
+      "helpers": [
+        "dots",
+        "sfx"
+      ]
+    },
+    {
+      "name": "sequencer",
+      "type": "component",
+      "title": "Glyph Sequencer",
+      "description": "A playable 4×12 step sequencer. Kick, snare, hat and blip are synthesised live with WebAudio.",
+      "group": "controls",
+      "files": [
+        {
+          "path": "src/kit/sequencer.tsx",
+          "target": "sequencer.tsx",
+          "type": "component"
+        }
+      ],
+      "dependencies": [
+        "lucide-react@^1.59.0"
+      ],
+      "helpers": [
+        "tokens"
+      ]
+    },
+    {
+      "name": "shimmer",
+      "type": "component",
+      "title": "Shimmer Loader",
+      "description": "A light band sweeps across skeleton blocks, then the layout resolves into real content.",
+      "group": "motion",
+      "files": [
+        {
+          "path": "src/kit/shimmer.tsx",
+          "target": "shimmer.tsx",
+          "type": "component"
+        }
+      ],
+      "dependencies": [],
+      "helpers": [
+        "sfx"
+      ]
+    },
+    {
+      "name": "shiny-text",
+      "type": "component",
+      "title": "Shiny Text",
+      "description": "A light band sweeps across display text on a loop — a pure-CSS shimmer with an editable label.",
+      "group": "motion",
+      "files": [
+        {
+          "path": "src/kit/shiny-text.tsx",
+          "target": "shiny-text.tsx",
+          "type": "component"
+        }
+      ],
+      "dependencies": [],
+      "helpers": [
+        "sfx"
+      ]
+    },
+    {
+      "name": "shortcut",
+      "type": "component",
+      "title": "Shortcut Recorder",
+      "description": "Click, then press any key combination — modifiers land in macOS order.",
+      "group": "inputs",
+      "files": [
+        {
+          "path": "src/kit/shortcut.tsx",
+          "target": "shortcut.tsx",
+          "type": "component"
+        }
+      ],
+      "dependencies": [
+        "lucide-react@^1.59.0"
+      ],
+      "helpers": [
+        "tokens"
+      ]
+    },
+    {
+      "name": "smart-lumens",
+      "type": "component",
+      "title": "Smart Lumens Lighting",
+      "description": "Smart-home lighting studio with Kelvin temperature presets and ambient glow levels.",
+      "group": "widget",
+      "files": [
+        {
+          "path": "src/kit/smart-lumens.tsx",
+          "target": "smart-lumens.tsx",
+          "type": "component"
+        }
+      ],
+      "dependencies": [],
+      "helpers": [
+        "dots",
+        "sfx"
+      ]
+    },
+    {
+      "name": "solar-compass",
+      "type": "component",
+      "title": "Solar Orbit Compass",
+      "description": "Real-time solar celestial tracker mapping solar azimuth and elevation with manual orbital step scrubber.",
+      "group": "widget",
+      "files": [
+        {
+          "path": "src/kit/solar-compass.tsx",
+          "target": "solar-compass.tsx",
+          "type": "component"
+        }
+      ],
+      "dependencies": [],
+      "helpers": [
+        "dots",
+        "sfx"
+      ]
+    },
+    {
+      "name": "sparkles",
+      "type": "component",
+      "title": "Sparkle Emission",
+      "description": "Cursor-driven sparkle particles that emit, drift and fade — a live canvas with additive glow.",
+      "group": "motion",
+      "files": [
+        {
+          "path": "src/kit/sparkles.tsx",
+          "target": "sparkles.tsx",
+          "type": "component"
+        }
+      ],
+      "dependencies": [],
+      "helpers": []
+    },
+    {
+      "name": "split-text",
+      "type": "component",
+      "title": "Split Text",
+      "description": "Letters stagger in with a rise-from-mask variant underneath. Two easing styles side by side.",
+      "group": "motion",
+      "files": [
+        {
+          "path": "src/kit/split-text.tsx",
+          "target": "split-text.tsx",
+          "type": "component"
+        }
+      ],
+      "dependencies": [],
+      "helpers": []
+    },
+    {
+      "name": "spotlight-card",
+      "type": "component",
+      "title": "Spotlight Card",
+      "description": "A radial beam tracks the cursor and reveals the dot grid only where it lands.",
+      "group": "motion",
+      "files": [
+        {
+          "path": "src/kit/spotlight-card.tsx",
+          "target": "spotlight-card.tsx",
+          "type": "component"
+        }
+      ],
+      "dependencies": [],
+      "helpers": [
+        "sfx"
+      ]
+    },
+    {
+      "name": "spotlight-search",
+      "type": "component",
+      "title": "Spotlight Quick Search",
+      "description": "Instant fuzzy Spotlight index search bar with keyboard navigability and dynamic query matching.",
+      "group": "inputs",
+      "files": [
+        {
+          "path": "src/kit/spotlight-search.tsx",
+          "target": "spotlight-search.tsx",
+          "type": "component"
+        }
+      ],
+      "dependencies": [],
+      "helpers": [
+        "dots",
+        "sfx"
+      ]
+    },
+    {
+      "name": "star-border",
+      "type": "component",
+      "title": "Star Border",
+      "description": "A conic light ring rotated by rAF behind a hairline mask, with a slower counter-rotating echo.",
+      "group": "motion",
+      "files": [
+        {
+          "path": "src/kit/star-border.tsx",
+          "target": "star-border.tsx",
+          "type": "component"
+        }
+      ],
+      "dependencies": [],
+      "helpers": [
+        "sfx"
+      ]
+    },
+    {
+      "name": "stardust-slider",
+      "type": "component",
+      "title": "Stardust Slider",
+      "description": "Liquid fill with drifting cosmic dust particles and a tactile capsule thumb that clicks along the track.",
+      "group": "controls",
+      "files": [
+        {
+          "path": "src/kit/stardust-slider.tsx",
+          "target": "stardust-slider.tsx",
+          "type": "component"
+        }
+      ],
+      "dependencies": [],
+      "helpers": [
+        "sfx"
+      ]
+    },
+    {
+      "name": "status-bar",
+      "type": "component",
+      "title": "iOS Status Bar",
+      "description": "Live clock, signal bars, Wi-Fi arcs and a battery that fills while charging.",
+      "group": "nav",
+      "files": [
+        {
+          "path": "src/kit/status-bar.tsx",
+          "target": "status-bar.tsx",
+          "type": "component"
+        }
+      ],
+      "dependencies": [],
+      "helpers": [
+        "tokens"
+      ]
+    },
+    {
+      "name": "swipe-deck",
+      "type": "component",
+      "title": "Swipe Deck",
+      "description": "Drag the top card past 85px to fling it. Stamps fade in with the drag distance.",
+      "group": "cards",
+      "files": [
+        {
+          "path": "src/kit/swipe-deck.tsx",
+          "target": "swipe-deck.tsx",
+          "type": "component"
+        }
+      ],
+      "dependencies": [
+        "lucide-react@^1.59.0"
+      ],
+      "helpers": [
+        "tokens"
+      ]
+    },
+    {
+      "name": "text-type",
+      "type": "component",
+      "title": "Text Type",
+      "description": "A typewriter types each line out character by character with a blinking caret, then loops.",
+      "group": "motion",
+      "files": [
+        {
+          "path": "src/kit/text-type.tsx",
+          "target": "text-type.tsx",
+          "type": "component"
+        }
+      ],
+      "dependencies": [],
+      "helpers": [
+        "sfx"
+      ]
+    },
+    {
+      "name": "thermal",
+      "type": "component",
+      "title": "Thermal Dial",
+      "description": "270° thermostat with readable tick arc, ambient comparison, °C/°F conversion and tactile presets.",
+      "group": "controls",
+      "files": [
+        {
+          "path": "src/kit/thermal.tsx",
+          "target": "thermal.tsx",
+          "type": "component"
+        }
+      ],
+      "dependencies": [],
+      "helpers": [
+        "glass",
+        "sfx",
+        "tokens"
+      ]
+    },
+    {
+      "name": "tilt-card",
+      "type": "component",
+      "title": "Tilt Card",
+      "description": "A transparent-back phone that tilts toward the pointer with a moving glare, then springs flat.",
+      "group": "cards",
+      "files": [
+        {
+          "path": "src/kit/tilt-card.tsx",
+          "target": "tilt-card.tsx",
+          "type": "component"
+        }
+      ],
+      "dependencies": [],
+      "helpers": [
+        "tokens"
+      ]
+    },
+    {
+      "name": "volume-hud",
+      "type": "component",
+      "title": "Volume HUD",
+      "description": "iOS-style side overlay — hardware keys bump it, drag it to scrub, it fades after 1.5s.",
+      "group": "feedback",
+      "files": [
+        {
+          "path": "src/kit/volume-hud.tsx",
+          "target": "volume-hud.tsx",
+          "type": "component"
+        }
+      ],
+      "dependencies": [
+        "lucide-react@^1.59.0"
+      ],
+      "helpers": [
+        "tokens"
+      ]
+    },
+    {
+      "name": "waves",
+      "type": "component",
+      "title": "Layered Waves",
+      "description": "Three translucent wave bands drift at different speeds — a continuous animated background layer.",
+      "group": "motion",
+      "files": [
+        {
+          "path": "src/kit/waves.tsx",
+          "target": "waves.tsx",
+          "type": "component"
+        }
+      ],
+      "dependencies": [],
+      "helpers": []
+    },
+    {
+      "name": "word-rotate",
+      "type": "component",
+      "title": "Word Rotate",
+      "description": "A display word flips out and the next flips in on a timer — with manual dot selectors.",
+      "group": "motion",
+      "files": [
+        {
+          "path": "src/kit/word-rotate.tsx",
+          "target": "word-rotate.tsx",
+          "type": "component"
+        }
+      ],
+      "dependencies": [],
+      "helpers": [
+        "sfx"
+      ]
+    },
+    {
+      "name": "year-dots",
+      "type": "component",
+      "title": "Year in Dots",
+      "description": "52 weeks as dots, plus a live countdown to New Year.",
+      "group": "widget",
+      "files": [
+        {
+          "path": "src/kit/year-dots.tsx",
+          "target": "year-dots.tsx",
+          "type": "component"
+        }
+      ],
+      "dependencies": [],
+      "helpers": [
+        "tokens"
+      ]
+    },
+    {
+      "name": "dotfont",
+      "type": "helper",
+      "title": "dotfont",
+      "description": "Shared helper (dotfont.ts)",
+      "files": [
+        {
+          "path": "src/kit/dotfont.ts",
+          "target": "dotfont.ts",
+          "type": "helper"
+        }
+      ],
+      "dependencies": [],
+      "helpers": []
+    },
+    {
+      "name": "dots",
+      "type": "helper",
+      "title": "dots",
+      "description": "Shared helper (dots.tsx)",
+      "files": [
+        {
+          "path": "src/kit/dots.tsx",
+          "target": "dots.tsx",
+          "type": "helper"
+        }
+      ],
+      "dependencies": [],
+      "helpers": []
+    },
+    {
+      "name": "glass",
+      "type": "helper",
+      "title": "glass",
+      "description": "Shared helper (Glass.tsx)",
+      "files": [
+        {
+          "path": "src/components/Glass.tsx",
+          "target": "glass.tsx",
+          "type": "helper"
+        }
+      ],
+      "dependencies": [],
+      "helpers": []
+    },
+    {
+      "name": "sfx",
+      "type": "helper",
+      "title": "sfx",
+      "description": "Shared helper (sfx.ts)",
+      "files": [
+        {
+          "path": "src/lib/sfx.ts",
+          "target": "sfx.ts",
+          "type": "helper"
+        }
+      ],
+      "dependencies": [],
+      "helpers": []
+    },
+    {
+      "name": "tokens",
+      "type": "helper",
+      "title": "tokens",
+      "description": "Shared helper (tokens.ts)",
+      "files": [
+        {
+          "path": "src/kit/tokens.ts",
+          "target": "tokens.ts",
+          "type": "helper"
+        }
+      ],
+      "dependencies": [],
+      "helpers": []
+    }
+  ]
+}

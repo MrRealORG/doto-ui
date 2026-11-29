@@ -7,7 +7,7 @@
 **An open-source, dot-matrix React component library — inspired by Nothing OS.**
 Monochrome surfaces, one red accent, LED-style type and iOS-grade motion.
 
-[**Live demo**](https://doto-ui.ahmadraza.cv) · [Components](#components) · [Usage](#usage) · [Contributing](CONTRIBUTING.md)
+[**Live demo**](https://doto-ui.ahmadraza.cv) · [Install with npx](#install-with-npx) · [Components](#components) · [Usage](#usage) · [Contributing](CONTRIBUTING.md)
 
 ![React 19](https://img.shields.io/badge/React-19-000?logo=react&logoColor=white)
 ![Tailwind CSS 4](https://img.shields.io/badge/Tailwind_CSS-4-000?logo=tailwindcss&logoColor=white)
@@ -185,6 +185,30 @@ The showcase also ships extra widgets and controls in [`src/components/Kits.tsx`
 [`Kits2.tsx`](src/components/Kits2.tsx), [`Widgets.tsx`](src/components/Widgets.tsx) and [`Widgets2.tsx`](src/components/Widgets2.tsx),
 and an animated icon set in [`src/lib/icons.ts`](src/lib/icons.ts).
 
+## Install with npx
+
+The fastest way in — a shadcn-style CLI that copies components straight into your project (you own the code).
+Works with **React 18+/19** and **Tailwind CSS v4** on Vite or Next.js.
+
+```bash
+npx dotoui init                      # detect your project, add the Doto tokens + fonts, write doto.json
+npx dotoui add flip-clock dock       # copy components + the helpers they need
+npx dotoui add --all                 # every component
+npx dotoui list                      # all components with one-line descriptions
+```
+
+- `init` finds your global stylesheet (the one with `@import "tailwindcss"`), writes `doto.css` beside it and imports it
+  (or `--css-mode inline`), installs `clsx`, `tailwind-merge` and `lucide-react` with your package manager, and saves
+  `doto.json` (components go to `src/components/doto` by default; change with `--dir`).
+- `add` resolves the dependency graph, so shared helpers (`tokens`, `dotfont`, `dots`, `sfx`, `glass`) are copied once into
+  `src/components/doto/lib`, with imports rewritten to match. Next.js App Router files get `'use client'` automatically.
+- Flags: `--yes` (no prompts), `--overwrite`, `--cwd <dir>`, `--ref <tag|commit>` (pin the registry, default `main`),
+  `--registry <path|url>` (use a local or custom `registry.json`), `--skip-install`.
+- Light theme: put `data-theme="light"` on `<html>`. Accent: override `--accent`.
+
+Components are served from this repo's [`registry.json`](registry.json) (regenerate with `npm run registry` after changing
+`src/kit`). CLI source lives in [`packages/cli`](packages/cli).
+
 ## Usage
 
 ### Option 1 — copy a component
@@ -227,6 +251,8 @@ src/
   views/        Overview, Icons, Widgets, Components, About pages
   lib/          icon set, code samples, Web Audio sound engine
 public/         images, favicon, OG image
+packages/cli/   the `dotoui` npx CLI (init / add / list)
+scripts/        registry builder (`npm run registry` → registry.json + registry/doto.css)
 ```
 
 ## Contributing

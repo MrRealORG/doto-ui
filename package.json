@@ -25,11 +25,12 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "vite build",
+    "build": "node scripts/sitemap.mjs && vite build",
     "preview": "vite preview",
     "registry": "node scripts/registry.mjs",
     "cli:build": "npm --prefix packages/cli run build",
-    "cli:test": "npm --prefix packages/cli test"
+    "cli:test": "npm --prefix packages/cli test",
+    "sitemap": "node scripts/sitemap.mjs"
   },
   "dependencies": {
     "clsx": "2.1.1",

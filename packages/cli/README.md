@@ -26,4 +26,6 @@ npx doto-ui-cli list                  # browse all components
 
 Light theme: `data-theme="light"` on `<html>`. Accent colour: override `--accent`.
 
+**Docs:** https://doto-ui.ahmadraza.cv/docs · CLI reference: https://doto-ui.ahmadraza.cv/docs/cli
+
 Source & issues: https://github.com/MrRealORG/doto-ui · MIT © 2026 Ahmad Raza

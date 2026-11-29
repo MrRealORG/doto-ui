@@ -1,7 +1,7 @@
 import type { ReactNode } from 'react';
 import { H1, H2, H3, P, C, A, Code, Callout, Table, Steps, List } from './ui';
 import CopyCommand from '../../components/CopyCommand';
-import { CLI_VERSION, GITHUB_URL, NPM_URL, ITEMS, HELPERS, REGISTRY, INIT_CMD } from '../../lib/install';
+import { CLI_VERSION, GITHUB_URL, NPM_URL, ITEMS, HELPERS, REGISTRY, INIT_CMD, SHADCN_REGISTRY, SHADCN_REGISTRY_ADD, shadcnCmd, shadcnNsCmd } from '../../lib/install';
 
 export interface DocPage {
   slug: string;            // path after /docs ('' = introduction)
@@ -139,6 +139,43 @@ function Installation() {
 └─ lib/
    └─ tokens.ts`} />
       <P>Prefer not to use the CLI? See <A href="/docs/manual-installation">Manual installation</A>.</P>
+
+      <H2>Install with shadcn</H2>
+      <P>
+        Already using <A href="https://ui.shadcn.com">shadcn/ui</A>? Every Doto UI component is also published as a shadcn registry item at <C>{SHADCN_REGISTRY}/&lt;name&gt;.json</C>,
+        so the official <C>shadcn</C> CLI can install it into any project that has a <C>components.json</C> (run <C>npx shadcn@latest init</C> first if it does not).
+        No <C>doto-ui-cli init</C> needed.
+      </P>
+      <Steps>{[
+        <>
+          <P>Add a component by URL:</P>
+          <Code code={`${shadcnCmd('flip-clock')}\n${shadcnCmd('dock')}`} lang="bash" />
+        </>,
+        <>
+          <P>Or register the <C>@doto-ui</C> namespace once and use short names. Either run the command, or add the <C>registries</C> entry to <C>components.json</C> yourself:</P>
+          <Code code={`${SHADCN_REGISTRY_ADD}\n${shadcnNsCmd('dock')}\nnpx shadcn@latest list @doto-ui`} lang="bash" />
+          <Code title="components.json" lang="json" code={`{
+  "registries": {
+    "@doto-ui": "${SHADCN_REGISTRY}/{name}.json"
+  }
+}`} />
+        </>,
+        <>
+          <P>Import and render:</P>
+          <Code title="src/App.tsx" code={`import FlipClock from '@/components/doto-ui/flip-clock';\n\nexport default function App() {\n  return <FlipClock />;\n}`} lang="tsx" />
+        </>,
+      ]}</Steps>
+      <H3>What the shadcn install writes</H3>
+      <Table head={['Item', 'What it is']} rows={[
+        [<C>components/doto-ui/&lt;name&gt;.tsx</C>, <>The component, plus any helper it imports (<C>tokens.ts</C>, <C>sfx.ts</C>, <C>glass.tsx</C>…) in the same folder, under your <C>components</C> alias.</>],
+        [<C>doto-theme</C>, <>Installed once as a registry dependency. Adds the <C>--doto-*</C> variables to <C>:root</C> (light) and <C>.dark</C> (dark), the <C>--color-doto-*</C> and <C>--font-dot</C> theme keys, the utility classes (<C>glass</C>, <C>lbl</C>, <C>spring</C>, <C>dotted</C>…) and keyframes to your global CSS.</>],
+        ['Fonts', <>Self-hosted <C>@fontsource-variable/doto</C>, <C>inter</C> and <C>jetbrains-mono</C>, imported at the top of your global CSS.</>],
+        ['Dependencies', <><C>lucide-react</C> for the components that use icons.</>],
+      ]} />
+      <Callout title="Namespaced tokens">
+        shadcn/ui already defines <C>--accent</C>, <C>--muted</C> and <C>--background</C>, so the shadcn build of Doto UI prefixes its own variables and colour utilities:
+        <C>var(--doto-accent)</C>, <C>text-doto-muted</C>, <C>bg-doto-fg</C>. Your existing shadcn components are not touched. Doto follows shadcn's dark mode: add the <C>dark</C> class to an ancestor for the dark palette.
+      </Callout>
     </>
   );
 }
@@ -471,6 +508,10 @@ function Changelog() {
   return (
     <>
       <H1 kicker="Docs / Changelog" lead="Site and CLI releases.">Changelog</H1>
+      <Entry v="shadcn" date="2026-11-29" tag="registry" items={[
+        <>Every component is now installable with the official shadcn CLI: <C>{shadcnCmd('flip-clock')}</C>, or <C>{shadcnNsCmd('dock')}</C> with the <C>@doto-ui</C> namespace. See <A href="/docs/installation#install-with-shadcn">Install with shadcn</A>.</>,
+        'Component pages and code drawers get a doto-ui-cli | shadcn switch on the install bar.',
+      ]} />
       <Entry v="Docs" date="2026-11-29" tag="site" items={[
         'Documentation at /docs: installation, CLI reference, theming, Next.js, manual install, contributing, FAQ.',
         `A page for each of the ${N} components with live preview, install command, files, dependencies and usage.`,
@@ -492,7 +533,7 @@ function Changelog() {
 
 export const PAGES: DocPage[] = [
   { slug: '', title: 'Introduction', section: 'Getting started', description: 'What Doto UI is: dot-matrix React components for Tailwind CSS v4 that you copy into your project with a CLI.', keywords: 'about what why overview nothing os inspired affiliated', render: Introduction },
-  { slug: 'installation', title: 'Installation', section: 'Getting started', description: 'Install Doto UI with npx doto-ui-cli init: requirements, steps and the files init writes.', keywords: 'install setup requirements react tailwind vite next init doto.json doto.css fonts deps', render: Installation },
+  { slug: 'installation', title: 'Installation', section: 'Getting started', description: 'Install Doto UI with npx doto-ui-cli init or the shadcn CLI: requirements, steps and the files each writes.', keywords: 'install setup requirements react tailwind vite next init doto.json doto.css fonts deps shadcn registry namespace components.json', render: Installation },
   { slug: 'cli', title: 'CLI reference', section: 'Getting started', description: 'Every doto-ui-cli command and flag with examples, Windows notes and troubleshooting.', keywords: 'cli npx commands flags init add list overwrite cwd ref registry skip-install css-mode windows troubleshooting errors', render: Cli },
   { slug: 'theming', title: 'Theming', section: 'Guides', description: 'Theme Doto UI with CSS variables: dark and light mode, accent colour and the Doto dot font.', keywords: 'theme css variables dark light accent color colour font doto sound sfx', render: Theming },
   { slug: 'nextjs', title: 'Next.js', section: 'Guides', description: "Use Doto UI with the Next.js App Router: 'use client', imports and theming.", keywords: 'next nextjs app router use client server components rsc pages', render: NextJs },

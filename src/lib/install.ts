@@ -23,6 +23,14 @@ export const getItem = (name: string) => BY_NAME.get(name);
 export const installCmd = (...names: string[]) => `npx ${CLI} add ${names.join(' ')}`;
 export const INIT_CMD = `npx ${CLI} init`;
 
+/* shadcn CLI: the same components served as a shadcn registry at /r/{name}.json (built by `npm run registry:shadcn`) */
+export const SHADCN_REGISTRY = 'https://doto-ui.ahmadraza.cv/r';
+export const SHADCN_NAMESPACE = '@doto-ui';
+export const shadcnUrl = (name: string) => `${SHADCN_REGISTRY}/${name}.json`;
+export const shadcnCmd = (...names: string[]) => `npx shadcn@latest add ${names.map(shadcnUrl).join(' ')}`;
+export const shadcnNsCmd = (...names: string[]) => `npx shadcn@latest add ${names.map((n) => `${SHADCN_NAMESPACE}/${n}`).join(' ')}`;
+export const SHADCN_REGISTRY_ADD = `npx shadcn@latest registry add ${SHADCN_NAMESPACE}=${SHADCN_REGISTRY}/{name}.json`;
+
 /** Helpers a component needs, transitively, in install order. */
 export function helperClosure(name: string): RegItem[] {
   const out: RegItem[] = [];

@@ -25,9 +25,10 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "node scripts/sitemap.mjs && vite build",
+    "build": "node scripts/sitemap.mjs && node scripts/registry-shadcn.mjs && vite build",
     "preview": "vite preview",
     "registry": "node scripts/registry.mjs",
+    "registry:shadcn": "node scripts/registry-shadcn.mjs",
     "cli:build": "npm --prefix packages/cli run build",
     "cli:test": "npm --prefix packages/cli test",
     "sitemap": "node scripts/sitemap.mjs"
@@ -45,6 +46,7 @@
     "@types/react": "19.2.7",
     "@types/react-dom": "19.2.3",
     "@vitejs/plugin-react": "5.1.1",
+    "postcss": "8.5.31",
     "tailwindcss": "4.1.17",
     "typescript": "5.9.3",
     "vite": "7.3.2",

@@ -218,6 +218,40 @@ Every component's page shows its exact `add` command: **[docs/components](https:
 Components are served from this repo's [`registry.json`](registry.json) (regenerate with `npm run registry` after changing
 `src/kit`). CLI source lives in [`packages/cli`](packages/cli).
 
+## Install with shadcn
+
+Already on [shadcn/ui](https://ui.shadcn.com)? Every component is also a shadcn registry item, so the official
+`shadcn` CLI can add it to any project with a `components.json` (run `npx shadcn@latest init` first if needed):
+
+```bash
+# by URL
+npx shadcn@latest add https://doto-ui.ahmadraza.cv/r/flip-clock.json
+
+# or register the @doto-ui namespace once, then use short names
+npx shadcn@latest registry add @doto-ui=https://doto-ui.ahmadraza.cv/r/{name}.json
+npx shadcn@latest add @doto-ui/dock
+npx shadcn@latest list @doto-ui
+```
+
+```jsonc
+// components.json (what `registry add` writes)
+{
+  "registries": {
+    "@doto-ui": "https://doto-ui.ahmadraza.cv/r/{name}.json"
+  }
+}
+```
+
+- Files land in `components/doto-ui/` (your `components` alias) with the helpers they import next to them:
+  `import FlipClock from "@/components/doto-ui/flip-clock"`.
+- The `doto-theme` item comes along automatically: `--doto-*` variables in `:root` (light) and `.dark` (dark), the
+  `--color-doto-*` / `--font-dot` theme keys, utility classes, keyframes, and self-hosted fonts
+  (`@fontsource-variable/doto`, `inter`, `jetbrains-mono`).
+- Tokens are namespaced so they don't clash with shadcn's own `--accent` / `--muted`: use `text-doto-muted`,
+  `bg-doto-fg`, `var(--doto-accent)`. Dark mode follows shadcn's `.dark` class.
+- Catalog: [`/r/registry.json`](https://doto-ui.ahmadraza.cv/r/registry.json). Generated from `src/kit` by
+  `npm run registry:shadcn` (also run by `npm run build`) into `public/r/`.
+
 ## Usage
 
 ### Option 1 — copy a component
@@ -262,7 +296,8 @@ src/
   lib/          icon set, code samples, Web Audio sound engine
 public/         images, favicon, OG image
 packages/cli/   the `doto-ui-cli` npx CLI (init / add / list)
-scripts/        registry builder (`npm run registry` → registry.json + registry/doto.css), sitemap generator
+scripts/        registry builders (`npm run registry` → registry.json + registry/doto.css for doto-ui-cli;
+                `npm run registry:shadcn` → public/r/*.json for the shadcn CLI), sitemap generator
 ```
 
 ## Contributing

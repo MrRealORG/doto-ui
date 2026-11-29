@@ -21,7 +21,7 @@ const log = {
   err: (m: string) => console.error(`${pc.red('✖')} ${m}`),
   step: (m: string) => console.log(`${pc.red('●')} ${pc.bold(m)}`),
 };
-const brand = () => console.log(`\n${pc.red('●')}${pc.bold(' doto')}${pc.dim('ui')} ${pc.dim('v' + VERSION)}\n`);
+const brand = () => console.log(`\n${pc.red('●')}${pc.bold(' doto')}${pc.dim('kit')} ${pc.dim('v' + VERSION)}\n`);
 
 class Cancelled extends Error {}
 const interactive = (yes: boolean) => !yes && Boolean(process.stdin.isTTY && process.stdout.isTTY);
